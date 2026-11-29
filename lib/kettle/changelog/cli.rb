@@ -20,7 +20,7 @@ module Kettle
       HISTORICAL_PLACEHOLDER_LINE = "- Historical release notes are unavailable in this changelog."
       CHANGELOG_VERSION_PATTERN = /\d+\.\d+\.\d+(?:[.-][0-9A-Za-z]+)*/
       CHANGELOG_VERSION_PATTERN_SOURCE = CHANGELOG_VERSION_PATTERN.source
-      COVERAGE_CHILD_ENV_PREFIXES = %w[K_CHANGELOG_].freeze
+      COVERAGE_CHILD_ENV_PREFIXES = %w[K_CHANGELOG_ K_RELEASE_ KETTLE_RELEASE_].freeze
       # Matches a Markdown link-reference definition line, e.g. `[key]: https://...`
       LINK_REF_DEF_RE = /^\s*\[[^\]]+\]:\s+\S+/
       # Matches an ATX heading at H4 or deeper (####, #####, ...)
@@ -1014,7 +1014,7 @@ module Kettle
           "K_SOUP_COV_MULTI_FORMATTERS" => "false",
           "K_SOUP_COV_OPEN_BIN" => ""
         )
-        ENV.each_key do |key|
+        (ENV.keys | env.keys).each do |key|
           next unless COVERAGE_CHILD_ENV_PREFIXES.any? { |prefix| key.start_with?(prefix) }
 
           env[key] = nil

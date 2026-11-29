@@ -28,6 +28,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
+- `coverage_lines`: strip all `K_RELEASE_*` and `KETTLE_RELEASE_*` release-orchestrator env vars (including `KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE`) from the child `bundle exec kettle-test` environment instead of only `K_RELEASE_CI_WORKFLOWS` and `KETTLE_RELEASE_SKIP_GITHUB_RELEASE`
+
 ### Security
 
 ## [1.0.22] - 2026-11-28
