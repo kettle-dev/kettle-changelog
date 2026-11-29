@@ -1352,13 +1352,21 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
           "K_CHANGELOG_COVERAGE_ROOT" => coverage_root,
           "KETTLE_DEV_DEV" => "/workspace/kettle-dev",
           "K_RELEASE_CI_WORKFLOWS" => "current.yml",
+          "K_RELEASE_CI_ROOT" => coverage_root,
           "KETTLE_RELEASE_SKIP_GITHUB_RELEASE" => "true",
+          "KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE" => "true",
+          "KETTLE_RELEASE_FAMILY_CI_MODE" => "member",
           "RUBYOPT" => "-rbundler/setup"
         )
         FileUtils.mkdir_p(File.join(coverage_root, "tmp"))
         File.write(File.join(coverage_root, "tmp", "release.lock"), "PLATFORMS\n  x86_64-linux\n")
         allow(Kettle::Dev::BundlerEnvGuard).to receive(:unbundled_env).and_return(
-          Kettle::Dev::BundlerEnvGuard.unbundled_env.merge("KETTLE_DEV_DEV" => "/workspace/kettle-dev")
+          Kettle::Dev::BundlerEnvGuard.unbundled_env.merge(
+            "KETTLE_DEV_DEV" => "/workspace/kettle-dev",
+            "K_RELEASE_CI_ROOT" => coverage_root,
+            "KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE" => "true",
+            "KETTLE_RELEASE_FAMILY_CI_MODE" => "member"
+          )
         )
 
         cli = described_class.new(strict: true)
@@ -1390,7 +1398,8 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
           "KETTLE_DEV_DEV" => "/workspace/kettle-dev"
         )
         %w[BUNDLE_BIN_PATH BUNDLER_SETUP RUBYOPT K_CHANGELOG_GEM_NAME K_CHANGELOG_PATH K_CHANGELOG_VERSION_FILE
-          K_CHANGELOG_COVERAGE_ROOT KETTLE_CHANGELOG_DEV_ROOT K_RELEASE_CI_WORKFLOWS KETTLE_RELEASE_SKIP_GITHUB_RELEASE
+          K_CHANGELOG_COVERAGE_ROOT KETTLE_CHANGELOG_DEV_ROOT K_RELEASE_CI_WORKFLOWS K_RELEASE_CI_ROOT
+          KETTLE_RELEASE_SKIP_GITHUB_RELEASE KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE KETTLE_RELEASE_FAMILY_CI_MODE
           KETTLE_CHANGELOG_COVERAGE_LOCKFILE].each do |key|
           expect(child_env[key]).to be_nil
         end
