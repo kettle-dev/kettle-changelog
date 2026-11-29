@@ -28,9 +28,18 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
-- `coverage_lines`: strip all `K_RELEASE_*` and `KETTLE_RELEASE_*` release-orchestrator env vars (including `KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE`) from the child `bundle exec kettle-test` environment instead of only `K_RELEASE_CI_WORKFLOWS` and `KETTLE_RELEASE_SKIP_GITHUB_RELEASE`
-
 ### Security
+
+## [1.0.23] - 2026-11-28
+
+- TAG: [v1.0.23][1.0.23t]
+- COVERAGE: 93.79% -- 1299/1385 lines in 9 files
+- BRANCH COVERAGE: 79.08% -- 480/607 branches in 9 files
+- 37.25% documented
+
+### Fixed
+
+- `coverage_lines`: strip all `K_RELEASE_*` and `KETTLE_RELEASE_*` release-orchestrator env vars (including `KETTLE_RELEASE_REQUIRE_GITHUB_RELEASE`) from the child `bundle exec kettle-test` environment instead of only `K_RELEASE_CI_WORKFLOWS` and `KETTLE_RELEASE_SKIP_GITHUB_RELEASE`
 
 ## [1.0.22] - 2026-11-28
 
@@ -462,7 +471,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.22...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.23...HEAD
+[1.0.23]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.22...v1.0.23
+[1.0.23t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.23
 [1.0.22]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.21...v1.0.22
 [1.0.22t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.22
 [1.0.21]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.20...v1.0.21
