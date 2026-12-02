@@ -542,7 +542,7 @@ files:
   CHANGELOG.md:
     recipe: template_source_application_CHANGELOG_md
     action: write
-    dest_sha256: 8f83ecc6511937701dc585ff2ecb6a5149f204e5482a378b06dd71a61532da90
+    dest_sha256: 872d52333dcca242cc20794f84c5cd35a21d38eeab050ebafdf13e5e0814d89c
     input_fingerprint: 3e98ab2795bd0d358a570ef9c91685d80e183ba96130dade929da02fe0d33375
     template_sources:
     - CHANGELOG.md.example
@@ -570,8 +570,8 @@ files:
   FUNDING.md:
     recipe: template_source_application_FUNDING_md
     action: write
-    dest_sha256: a243665c1bffe747117e8ed8178920c6a7c96517ec47e52f91b46b12226355ad
-    input_fingerprint: ab69eb8592a522e6997af5695cd7351ff2797520d6b93358e2a6b8eb92bac25c
+    dest_sha256: dc70f0019b5ee872fa002afe270480498e3a8cd5c399d743f741873a43c8e233
+    input_fingerprint: cd05b47a4748f29cd4d67544b6a72c8fb6ec892e8b479cdacafb3879c55432e4
     template_sources:
     - FUNDING.md.example
   Gemfile:
