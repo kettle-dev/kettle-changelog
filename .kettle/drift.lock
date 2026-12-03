@@ -3,8 +3,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        127,
-        203
+        132,
+        208
       ]
     }
   ],
@@ -12,9 +12,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        51,
-        200,
-        279
+        56,
+        205,
+        284
       ]
     }
   ],
@@ -22,8 +22,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        204,
-        223
+        209,
+        228
       ]
     }
   ],
@@ -31,9 +31,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        224,
-        281,
-        302
+        229,
+        286,
+        307
       ]
     }
   ],
@@ -41,27 +41,9 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        176,
-        225,
-        303
-      ]
-    }
-  ],
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
-      ]
-    }
-  ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
+        181,
+        230,
+        308
       ]
     }
   ],
@@ -76,19 +58,19 @@
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        90,
+        119
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        98,
+        122
       ]
     }
   ]
