@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.24] - 2026-12-03
+
+- TAG: [v1.0.24][1.0.24t]
+- COVERAGE: 93.80% -- 1301/1387 lines in 9 files
+- BRANCH COVERAGE: 79.15% -- 482/609 branches in 9 files
+- 37.25% documented
+
+### Added
+
 - `KeyedEntryUpserter` accepts `merge_legacy: true` to fold matching legacy entries into an existing keyed entry instead of raising.
 
 ### Changed
@@ -40,8 +59,6 @@ Please file a bug if you notice a violation of semantic versioning.
   characters by removing duplicate sections, a hardcoded local path, and
   IDE-specific tool names.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
@@ -51,8 +68,6 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 - `KeyedEntryUpserter.collapse_project_file_updates` now matches and preserves the optional `since the last release` suffix on `[kc]` project-file update summaries so repeated entries consolidate properly on release updates.
-
-### Security
 
 ## [1.0.23] - 2026-11-28
 
@@ -495,7 +510,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.23...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.24...HEAD
+[1.0.24]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.23...v1.0.24
+[1.0.24t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.24
 [1.0.23]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.22...v1.0.23
 [1.0.23t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.23
 [1.0.22]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.21...v1.0.22
