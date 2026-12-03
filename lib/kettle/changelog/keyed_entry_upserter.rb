@@ -5,7 +5,7 @@ module Kettle
     class KeyedEntryUpserter
       SECTIONS = %w[Added Changed Deprecated Removed Fixed Security].freeze
       KEY_PREFIX = "[kc]"
-      PROJECT_FILE_UPDATE_FIRST_LINE = /\A[-*]\s+\[kc\]\s+([^\s:]+):\s+updated\s+\d+\s+project\s+files?:\s*\z/
+      PROJECT_FILE_UPDATE_FIRST_LINE = /\A[-*]\s+\[kc\]\s+([^\s:]+):\s+updated\s+\d+\s+project\s+files?(\s+since\s+the\s+last\s+release)?:\s*\z/
       PROJECT_FILE_UPDATE_CATEGORY_LINE = /\A\s{2,}[-*]\s+(.+?)\s+\((\d+)\)\s*\z/
 
       class << self
@@ -49,6 +49,7 @@ module Kettle
 
           {
             key: key_match[1],
+            suffix: !key_match[2].nil?,
             counts: counts,
             start_line: item.location.start_line,
             end_line: item.location.end_line
@@ -63,16 +64,18 @@ module Kettle
           details = counts.sort_by { |category, _count| category.to_s }.map do |category, count|
             "  - #{category.to_s.tr("_", " ")} (#{count})"
           end
-          ["- #{KEY_PREFIX} #{entries.first.fetch(:key)}: updated #{total} project file#{"s" unless total == 1}:", *details, ""].join("\n")
+          suffix = " since the last release" if entries.any? { |entry| entry[:suffix] }
+          ["- #{KEY_PREFIX} #{entries.first.fetch(:key)}: updated #{total} project file#{"s" unless total == 1}#{suffix}:", *details, ""].join("\n")
         end
       end
 
-      def initialize(section:, key:, entry:, legacy_prefixes: [], root: Kettle::Dev::CIHelpers.project_root)
+      def initialize(section:, key:, entry:, legacy_prefixes: [], merge_legacy: false, root: Kettle::Dev::CIHelpers.project_root)
         @root = root
         @section = section.to_s
         @key = key.to_s.strip
         @entry = entry
         @legacy_prefixes = Array(legacy_prefixes).map { |prefix| prefix.to_s.strip }.reject(&:empty?)
+        @merge_legacy = merge_legacy
         @changelog_path = ENV.fetch("K_CHANGELOG_PATH", File.join(@root, "CHANGELOG.md"))
       end
 
@@ -83,7 +86,7 @@ module Kettle
         if matches.count { |match| match.fetch(:kind) == :keyed } > 1
           raise Error, "expected at most one #{key_label} entry in CHANGELOG.md"
         end
-        if matches.any? { |match| match.fetch(:kind) == :keyed } && matches.any? { |match| match.fetch(:kind) == :legacy }
+        if !@merge_legacy && matches.any? { |match| match.fetch(:kind) == :keyed } && matches.any? { |match| match.fetch(:kind) == :legacy }
           raise Error, "found both keyed and legacy entries for #{key_label} in CHANGELOG.md"
         end
 
@@ -94,10 +97,10 @@ module Kettle
 
         matched = if matches.empty?
           "inserted"
-        elsif matches.first.fetch(:kind) == :legacy
-          "legacy"
-        else
+        elsif matches.any? { |match| match.fetch(:kind) == :keyed }
           "keyed"
+        else
+          "legacy"
         end
 
         {

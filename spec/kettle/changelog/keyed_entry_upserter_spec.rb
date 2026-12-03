@@ -198,6 +198,40 @@ RSpec.describe Kettle::Changelog::KeyedEntryUpserter do
     }.to raise_error(Kettle::Changelog::Error, /expected at most one \[kc\] kettle-jem-deps-floor entry/)
   end
 
+  it "merges legacy entries into an existing keyed entry when merge_legacy is enabled" do
+    write_changelog(<<~MARKDOWN)
+      # Changelog
+
+      ## [Unreleased]
+
+      ### Changed
+
+      - [kc] kettle-jem/prepare: updated 17 project files since the last release:
+        - dependencies (17)
+
+      - [kc] kettle-jem/template: updated 51 project files since the last release:
+        - dependencies (14)
+        - workflows (37)
+
+      ### Fixed
+    MARKDOWN
+
+    result = described_class.new(
+      root: @root,
+      section: "Changed",
+      key: "kettle-jem/template",
+      legacy_prefixes: ["[kc] kettle-jem/prepare:"],
+      merge_legacy: true,
+      entry: "updated 55 project files since the last release:\n  - dependencies (18)\n  - workflows (37)"
+    ).run
+
+    expect(result).to include(changed: true, matched: "keyed")
+    updated = read_changelog
+    expect(updated).not_to include("[kc] kettle-jem/prepare")
+    expect(updated.scan("[kc] kettle-jem/template").length).to eq(1)
+    expect(updated).to include("updated 55 project files since the last release:")
+  end
+
   it "collapses repeated keyed project-file updates while preserving distinct keys" do
     source = <<~MARKDOWN
       ### Changed
@@ -227,6 +261,27 @@ RSpec.describe Kettle::Changelog::KeyedEntryUpserter do
     expect(updated.scan("[kc] kettle-jem/prepare").length).to eq(1)
     expect(updated.scan("[kc] kettle-jem/template").length).to eq(1)
     expect(updated).to include("updated 40 project files:", "- dependencies (35)", "updated 6 project files:")
+  end
+
+  it "collapses repeated keyed project-file updates with the since-the-last-release suffix" do
+    source = <<~MARKDOWN
+      ### Changed
+
+      - [kc] kettle-jem/template: updated 2 project files since the last release:
+        - dependencies (1)
+        - other (1)
+
+      - [kc] kettle-jem/template: updated 4 project files since the last release:
+        - code and tests (1)
+        - dependencies (1)
+        - other (1)
+        - workflows (1)
+    MARKDOWN
+
+    updated = described_class.collapse_project_file_updates(source)
+
+    expect(updated.scan("[kc] kettle-jem/template").length).to eq(1)
+    expect(updated).to include("updated 6 project files since the last release:", "- dependencies (2)", "- workflows (1)")
   end
 
   it "exposes keyed upserts through the JSON CLI interface" do

@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- `KeyedEntryUpserter` accepts `merge_legacy: true` to fold matching legacy entries into an existing keyed entry instead of raising.
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 11 project files since the last release:
@@ -38,6 +40,8 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Removed
 
 ### Fixed
+
+- `KeyedEntryUpserter.collapse_project_file_updates` now matches and preserves the optional `since the last release` suffix on `[kc]` project-file update summaries so repeated entries consolidate properly on release updates.
 
 ### Security
 
