@@ -22,8 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- Widen `ast-crispr-markdown-markly` runtime dependency from `~> 7.1, >= 7.1.1` to `>= 7.1.1, < 9` to support StructuredMerge 8.x alongside 7.1.x.
-
 ### Deprecated
 
 ### Removed
@@ -31,6 +29,17 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [1.0.26] - 2026-12-04
+
+- TAG: [v1.0.26][1.0.26t]
+- COVERAGE: 93.80% -- 1301/1387 lines in 9 files
+- BRANCH COVERAGE: 79.15% -- 482/609 branches in 9 files
+- 37.25% documented
+
+### Changed
+
+- Widen `ast-crispr-markdown-markly` runtime dependency from `~> 7.1, >= 7.1.1` to `>= 7.1.1, < 9` to support StructuredMerge 8.x alongside 7.1.x.
 
 ## [1.0.25] - 2026-12-04
 
@@ -539,7 +548,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.25...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.26...HEAD
+[1.0.26]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.25...v1.0.26
+[1.0.26t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.26
 [1.0.25]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.24...v1.0.25
 [1.0.25t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.25
 [1.0.24]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.23...v1.0.24
