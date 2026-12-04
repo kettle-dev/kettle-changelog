@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.25] - 2026-12-04
+
+- TAG: [v1.0.25][1.0.25t]
+- COVERAGE: 93.80% -- 1301/1387 lines in 9 files
+- BRANCH COVERAGE: 79.15% -- 482/609 branches in 9 files
+- 37.25% documented
+
+### Added
+
 - kettle-jem-template-20261025-001 - Duel performance regression guards: the
   Perf workflow compares each pull request, each push to main, and, on a
   schedule, the last release, and `rake duel` compares local changes, with
@@ -37,14 +56,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261203-007 - Split non-Linux CI lanes (macOS and
   Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
   (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
 
 ## [1.0.24] - 2026-12-03
 
@@ -526,7 +537,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.24...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.25...HEAD
+[1.0.25]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.24...v1.0.25
+[1.0.25t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.25
 [1.0.24]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.23...v1.0.24
 [1.0.24t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.24
 [1.0.23]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.22...v1.0.23
