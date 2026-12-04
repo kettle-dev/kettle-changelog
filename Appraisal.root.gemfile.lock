@@ -320,7 +320,7 @@ GEM
       delegate (~> 0.1)
       rspec (~> 3.0)
       timecop (>= 0.7, < 1)
-    token-resolver (2.0.18)
+    token-resolver (2.0.20)
       parslet (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
     tree_haver (7.1.22)
@@ -501,7 +501,7 @@ CHECKSUMS
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   timecop (0.9.11) sha256=41284dc6e5041f2184f781ace766f942108c842f8d8c1386a26e6343decc7542
   timecop-rspec (1.0.3) sha256=005f14841bb606dcaefb060e321b5388e2e59537742bee8b3a9a9a40e598fab9
-  token-resolver (2.0.18) sha256=906794fbad8951746398c70d8d072b0960698c37473e1993afdf5c3aa77138e0
+  token-resolver (2.0.20) sha256=b99fec22799a0618c424312618a5c22075a7e3f196bd7bd01cfb592e13c73967
   tree_haver (7.1.22) sha256=3a0a352b2a742338bb9d61e8c9391f7c9756e2659b950c2b4acb1b160c3283d8
   tree_sitter_language_pack (1.29.0) sha256=eea695043aab25405e0ebe713610f8500c038c314c0db50d04b18d00e0ef2027
   tree_sitter_language_pack (1.29.0-aarch64-linux) sha256=140a8ffd8ea3538cfe203831919698304b587ab8b4754a43e6cb6afe0ca2c2fe
