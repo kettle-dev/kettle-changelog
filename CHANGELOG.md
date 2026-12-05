@@ -22,13 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 13 project files since the last release:
-  - dependencies (10)
-  - other (3)
-
-- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
-  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
-
 ### Deprecated
 
 ### Removed
@@ -36,6 +29,22 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [1.0.27] - 2026-12-04
+
+- TAG: [v1.0.27][1.0.27t]
+- COVERAGE: 93.80% -- 1301/1387 lines in 9 files
+- BRANCH COVERAGE: 79.15% -- 482/609 branches in 9 files
+- 37.25% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 13 project files since the last release:
+  - dependencies (10)
+  - other (3)
+
+- kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
+  convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
 ## [1.0.26] - 2026-12-04
 
@@ -555,7 +564,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.26...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.27...HEAD
+[1.0.27]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.26...v1.0.27
+[1.0.27t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.27
 [1.0.26]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.25...v1.0.26
 [1.0.26t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.26
 [1.0.25]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.24...v1.0.25
