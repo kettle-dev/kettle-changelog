@@ -1,5 +1,5 @@
 {
-  "kettle-changelog.gemspec:3263271311": [
+  "kettle-changelog.gemspec:2559460430": [
     [19, 32, 10, "Gemspec/RequiredRubyVersion: `required_ruby_version` and `TargetRubyVersion` (3.2, which may be specified in .rubocop.yml) should be equal.", 3888670706]
   ]
 }

@@ -20,28 +20,28 @@ GEM
   specs:
     anonymous_loader (0.1.5)
       version_gem (~> 1.1, >= 1.1.17)
-    appraisal2 (3.2.6)
+    appraisal2 (3.2.7)
       bundler (>= 1.17.3)
       rake (>= 10)
       thor (>= 0.14)
-    appraisal2-rubocop (1.0.5)
-      appraisal2 (>= 3.2.6)
+    appraisal2-rubocop (1.0.6)
+      appraisal2 (>= 3.2.7)
       rubocop (>= 1.0)
-      version_gem (~> 1.1, >= 1.1.15)
+      version_gem (~> 1.1, >= 1.1.17)
     ast (2.4.3)
-    ast-crispr (7.1.22)
-      ast-merge (= 7.1.22)
+    ast-crispr (8.0.0)
+      ast-merge (= 8.0.0)
       service_actor (~> 3.9)
       version_gem (~> 1.1, >= 1.1.17)
-    ast-crispr-markdown-markly (7.1.22)
-      ast-crispr (= 7.1.22)
-      markdown-merge (= 7.1.22)
-      markly-merge (= 7.1.22)
+    ast-crispr-markdown-markly (8.0.0)
+      ast-crispr (= 8.0.0)
+      markdown-merge (= 8.0.0)
+      markly-merge (= 8.0.0)
       version_gem (~> 1.1, >= 1.1.17)
-    ast-merge (7.1.22)
+    ast-merge (8.0.0)
       benchmark
       token-resolver (~> 2.0, >= 2.0.4)
-      tree_haver (= 7.1.22)
+      tree_haver (= 8.0.0)
       version_gem (~> 1.1, >= 1.1.17)
     backports (3.25.3)
     benchmark (0.5.0)
@@ -120,13 +120,13 @@ GEM
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
-    markdown-merge (7.1.22)
-      ast-merge (= 7.1.22)
-      tree_haver (= 7.1.22)
+    markdown-merge (8.0.0)
+      ast-merge (= 8.0.0)
+      tree_haver (= 8.0.0)
       version_gem (~> 1.1, >= 1.1.17)
     markly (0.19.0)
-    markly-merge (7.1.22)
-      markdown-merge (= 7.1.22)
+    markly-merge (8.0.0)
+      markdown-merge (= 8.0.0)
       markly (~> 0.9)
       version_gem (~> 1.1, >= 1.1.17)
     parallel (1.28.0)
@@ -323,7 +323,7 @@ GEM
     token-resolver (2.0.21)
       parslet (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
-    tree_haver (7.1.22)
+    tree_haver (8.0.0)
       citrus (~> 3.0)
       parslet (~> 2.0)
       structuredmerge-core (~> 0.3)
@@ -366,14 +366,13 @@ PLATFORMS
   arm64-darwin
   ruby
   x86_64-darwin
-  x86_64-linux
   x86_64-linux-gnu
   x86_64-linux-musl
 
 DEPENDENCIES
   anonymous_loader (~> 0.1, >= 0.1.5)
-  appraisal2 (~> 3.2, >= 3.2.6)
-  appraisal2-rubocop (~> 1.0, >= 1.0.5)
+  appraisal2 (~> 3.2, >= 3.2.7)
+  appraisal2-rubocop (~> 1.0, >= 1.0.6)
   bundler-audit (~> 0.9.3)
   gitmoji-regex (~> 2.0, >= 2.0.17)
   kettle-changelog!
@@ -395,12 +394,12 @@ DEPENDENCIES
 
 CHECKSUMS
   anonymous_loader (0.1.5) sha256=c96a4a1b5f49f320037fae63e931ac15b3823686e4f0ee6f24f75a0ade4227cb
-  appraisal2 (3.2.6) sha256=6664d2404b9fe160dfbbed4dd9b78e7b9146402bc3468ff92ba78c1878bc318a
-  appraisal2-rubocop (1.0.5) sha256=91db38e8585dc2b07491eee6c288764511a6c6a0a5d06c339c91ab6a4164bea8
+  appraisal2 (3.2.7) sha256=78f15c09a5feacf987128e12d5a85c1549c85b645e8b86819040a2da33cc39d8
+  appraisal2-rubocop (1.0.6) sha256=d3d42484ea336943c2c97eb4900540c98da6fb7a88f298eb48c7de74f1476ac3
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
-  ast-crispr (7.1.22) sha256=aa4c6f227ef618934a8a12618135fd4d9a50e0766607f61b8cbf4af1f4f477de
-  ast-crispr-markdown-markly (7.1.22) sha256=5a60f280fde7f4fc49283d7ea1211bccdca7a77cd75c15fb9515212fa21455a1
-  ast-merge (7.1.22) sha256=b93cab001f4222113f725435a8a6fea9504cf9ebbf5e61bfd00212f8646d2174
+  ast-crispr (8.0.0) sha256=4efac152cf23df8f0cc14391ba5d2925bbba4d7a22cf0c2700d39af06b226110
+  ast-crispr-markdown-markly (8.0.0) sha256=365b1a7a109136cd75f6bf9cdcfcbc60285011ccd1ff4a3d4c4f83aa5f6594f6
+  ast-merge (8.0.0) sha256=83eafd20fece10d541bad4f33aaf6a3c03a2e3fec9622eeba4236db9c2703abc
   backports (3.25.3) sha256=94298d32dc3c40ca15633b54e282780b49e2db0c045f602ea1907e4f63a17235
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
   bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
@@ -430,9 +429,9 @@ CHECKSUMS
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  markdown-merge (7.1.22) sha256=c547598f704caaac722dedf68f026855449001d92058527b0f812b9031e87685
+  markdown-merge (8.0.0) sha256=66dbfcc6d95092cef86d57f300a035f48b509e632cdce390e176348f56dc5c71
   markly (0.19.0) sha256=cd2c0e86eaf3660ed2a3a94104877f8bd41adda78e7c295c017d03de0d4044ca
-  markly-merge (7.1.22) sha256=b33af215f43475d119703627dccf76ab63a6e84971861da052d0209e2f740d39
+  markly-merge (8.0.0) sha256=babc06d145cf5670aab30398cafde2b4ef0e4767f218d92b4e198babb3ae170c
   parallel (1.28.0) sha256=33e6de1484baf2524792d178b0913fc8eb94c628d6cfe45599ad4458c638c970
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   parslet (2.0.0) sha256=d45130695d39b43d7e6a91f4d2ec66b388a8d822bae38de9b4de9a5fbde1f606
@@ -503,7 +502,7 @@ CHECKSUMS
   timecop (0.9.11) sha256=41284dc6e5041f2184f781ace766f942108c842f8d8c1386a26e6343decc7542
   timecop-rspec (1.0.3) sha256=005f14841bb606dcaefb060e321b5388e2e59537742bee8b3a9a9a40e598fab9
   token-resolver (2.0.21) sha256=d739b8c55609ae186e73c89da5d29fc9042ebf50661dc9d28d64b10613382ad4
-  tree_haver (7.1.22) sha256=3a0a352b2a742338bb9d61e8c9391f7c9756e2659b950c2b4acb1b160c3283d8
+  tree_haver (8.0.0) sha256=df456ee827236caf7f8fa89fc4d995006f41f2478be178da2b60a27ea95f74ca
   tree_sitter_language_pack (1.29.0) sha256=eea695043aab25405e0ebe713610f8500c038c314c0db50d04b18d00e0ef2027
   tree_sitter_language_pack (1.29.0-aarch64-linux) sha256=140a8ffd8ea3538cfe203831919698304b587ab8b4754a43e6cb6afe0ca2c2fe
   tree_sitter_language_pack (1.29.0-arm64-darwin) sha256=db7cda1aa59db68de965c74653ec1b244e90a5e54e488265612d81684eb76091
