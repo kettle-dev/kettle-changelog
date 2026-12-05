@@ -10,9 +10,9 @@ GIT
 PATH
   remote: .
   specs:
-    kettle-changelog (1.0.26)
+    kettle-changelog (1.0.27)
       ast-crispr-markdown-markly (>= 7.1.1, < 9)
-      kettle-dev (~> 3.1, >= 3.1.41)
+      kettle-dev (~> 3.1, >= 3.1.42)
       version_gem (~> 1.1, >= 1.1.17)
 
 GEM
@@ -87,24 +87,24 @@ GEM
     gitmoji-regex (2.0.17)
       version_gem (~> 1.1, >= 1.1.17)
     json (3.2.0)
-    kettle-dev (3.1.41)
+    kettle-dev (3.1.42)
       emoji_regex (>= 15.0)
-      kettle-gha-pins (~> 0.3, >= 0.3.23)
+      kettle-gha-pins (~> 0.3, >= 0.3.24)
       kettle-ndjson (~> 0.1, >= 0.1.27)
       kettle-rb (~> 0.1, >= 0.1.24)
-      kettle-test (~> 2.0, >= 2.0.32)
+      kettle-test (~> 2.0, >= 2.0.33)
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-gha-pins (0.3.23)
+    kettle-gha-pins (0.3.24)
       kettle-ndjson (~> 0.1, >= 0.1.23)
       ruby-progressbar (~> 1.13)
       tty-progressbar (~> 0.18)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-ndjson (0.1.27)
+    kettle-ndjson (0.1.28)
       version_gem (~> 1.1, >= 1.1.17)
-    kettle-rb (0.1.24)
-    kettle-test (2.0.32)
+    kettle-rb (0.1.25)
+    kettle-test (2.0.33)
       appraisal2 (~> 3.0, >= 3.0.6)
       backports (~> 3.0)
       kettle-ndjson (~> 0.1, >= 0.1.27)
@@ -320,7 +320,7 @@ GEM
       delegate (~> 0.1)
       rspec (~> 3.0)
       timecop (>= 0.7, < 1)
-    token-resolver (2.0.21)
+    token-resolver (2.0.22)
       parslet (~> 2.0)
       version_gem (~> 1.1, >= 1.1.17)
     tree_haver (8.0.0)
@@ -366,6 +366,7 @@ PLATFORMS
   arm64-darwin
   ruby
   x86_64-darwin
+  x86_64-linux
   x86_64-linux-gnu
   x86_64-linux-musl
 
@@ -376,7 +377,7 @@ DEPENDENCIES
   bundler-audit (~> 0.9.3)
   gitmoji-regex (~> 2.0, >= 2.0.17)
   kettle-changelog!
-  kettle-test (~> 2.0, >= 2.0.32)
+  kettle-test (~> 2.0, >= 2.0.33)
   rake (~> 13.0)
   reek (~> 6.6, >= 6.6.0)
   require_bench (~> 1.0, >= 1.0.5)
@@ -420,12 +421,12 @@ CHECKSUMS
   emoji_regex (15.0.0) sha256=a508b2c0bee561169564e0aec96085020c900520d335e5533fd8e78e59493829
   gitmoji-regex (2.0.17) sha256=b5613403eeeed0c01310cefb0c8b0eb196623800468942ecfc3ef33715b67c89
   json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
-  kettle-changelog (1.0.26)
-  kettle-dev (3.1.41) sha256=7a9bc2622ce8c5cb84980cdc2541f0b62e7aa76f492eca2ba6d15b06c58fa4e4
-  kettle-gha-pins (0.3.23) sha256=7892988278cc73ee8a9c37519b83f58602dc6ac5aaa6afb46006cd79278c9773
-  kettle-ndjson (0.1.27) sha256=9cdd920064877e19e976e86e9331d050173c6a476b38c31d86cb6b39b95da0a5
-  kettle-rb (0.1.24) sha256=7dba15e50c51f9555f7d6d3e0f5da1fd25b69d66aba95b8eebb3e2887390ad05
-  kettle-test (2.0.32) sha256=7e3ec87e291e44a0cec6a46a0a12da667d35cb64741de4afaf349aefb81c0946
+  kettle-changelog (1.0.27)
+  kettle-dev (3.1.42) sha256=52a49c9b5f9d47b6b776e210b8b7a4a5d8b646ce52834f197975c6553fe0cc1a
+  kettle-gha-pins (0.3.24) sha256=0589c2509a859950c30e2f79dfa3f83483793efe8424969322a113fa8f9058ad
+  kettle-ndjson (0.1.28) sha256=913c90482db22c00bf29e566decf8547a76b6328e858a30d2646281a549abcf0
+  kettle-rb (0.1.25) sha256=a4c9a8846ed4716ab72050c834a6fd78209163cb9168ba5102b255f66fdad941
+  kettle-test (2.0.33) sha256=02f5bf84378cbaf0d4c6eec5c62347202184b30032456224522618e2d2e482c1
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
@@ -501,7 +502,7 @@ CHECKSUMS
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
   timecop (0.9.11) sha256=41284dc6e5041f2184f781ace766f942108c842f8d8c1386a26e6343decc7542
   timecop-rspec (1.0.3) sha256=005f14841bb606dcaefb060e321b5388e2e59537742bee8b3a9a9a40e598fab9
-  token-resolver (2.0.21) sha256=d739b8c55609ae186e73c89da5d29fc9042ebf50661dc9d28d64b10613382ad4
+  token-resolver (2.0.22) sha256=05743ebb3ed49056e03533a2494808808328c2c7a469f22cb2b30eae0799f234
   tree_haver (8.0.0) sha256=df456ee827236caf7f8fa89fc4d995006f41f2478be178da2b60a27ea95f74ca
   tree_sitter_language_pack (1.29.0) sha256=eea695043aab25405e0ebe713610f8500c038c314c0db50d04b18d00e0ef2027
   tree_sitter_language_pack (1.29.0-aarch64-linux) sha256=140a8ffd8ea3538cfe203831919698304b587ab8b4754a43e6cb6afe0ca2c2fe
