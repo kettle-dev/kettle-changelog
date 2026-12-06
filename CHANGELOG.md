@@ -22,14 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- [kc] kettle-jem/template: updated 21 project files since the last release:
-  - dependencies (11)
-  - other (3)
-  - workflows (7)
-
-- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
-  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
-
 ### Deprecated
 
 ### Removed
@@ -37,6 +29,23 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [1.0.28] - 2026-12-06
+
+- TAG: [v1.0.28][1.0.28t]
+- COVERAGE: 93.80% -- 1301/1387 lines in 9 files
+- BRANCH COVERAGE: 79.15% -- 482/609 branches in 9 files
+- 37.25% documented
+
+### Changed
+
+- [kc] kettle-jem/template: updated 21 project files since the last release:
+  - dependencies (11)
+  - other (3)
+  - workflows (7)
+
+- kettle-jem-template-20261204-002 - Gated the `AGENTS.md` `autoload` loading
+  guidance on Ruby `>= 3.2` (and single-threaded CLIs), recommending eager `require_relative` (`require` on `< 1.9.2`) for multi-threaded `< 3.2` or TruffleRuby libraries.
 
 ## [1.0.27] - 2026-12-04
 
@@ -572,7 +581,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.27...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.28...HEAD
+[1.0.28]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.27...v1.0.28
+[1.0.28t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.28
 [1.0.27]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.26...v1.0.27
 [1.0.27t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.27
 [1.0.26]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.25...v1.0.26
