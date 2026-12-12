@@ -8,59 +8,9 @@ GIT
       rubocop (>= 1.72.1, < 2.0)
 
 PATH
-  remote: ../kettle-dev
-  specs:
-    kettle-dev (3.1.47)
-      emoji_regex (>= 15.0)
-      kettle-gha-pins (~> 0.3, >= 0.3.25)
-      kettle-ndjson (~> 0.1, >= 0.1.29)
-      kettle-rb (~> 0.1, >= 0.1.26)
-      kettle-test (~> 2.0, >= 2.0.34)
-      ruby-progressbar (~> 1.13)
-      tty-progressbar (~> 0.18)
-      version_gem (~> 1.1, >= 1.1.17)
-
-PATH
-  remote: ../kettle-gha-pins
-  specs:
-    kettle-gha-pins (0.3.25)
-      kettle-ndjson (~> 0.1, >= 0.1.23)
-      ruby-progressbar (~> 1.13)
-      tty-progressbar (~> 0.18)
-      version_gem (~> 1.1, >= 1.1.17)
-
-PATH
-  remote: ../kettle-ndjson
-  specs:
-    kettle-ndjson (0.1.29)
-      version_gem (~> 1.1, >= 1.1.17)
-
-PATH
-  remote: ../kettle-rb
-  specs:
-    kettle-rb (0.1.26)
-
-PATH
-  remote: ../kettle-test
-  specs:
-    kettle-test (2.0.34)
-      appraisal2 (~> 3.0, >= 3.0.6)
-      backports (~> 3.0)
-      kettle-ndjson (~> 0.1, >= 0.1.27)
-      rspec (~> 3.0)
-      rspec-block_is_expected (~> 1.0, >= 1.0.6)
-      rspec-pending_for (~> 0.1, >= 0.1.20)
-      rspec-stubbed_env (~> 1.0, >= 1.0.21)
-      rspec_junit_formatter (~> 0.6)
-      silent_stream (~> 1.0, >= 1.0.12)
-      timecop-rspec (~> 1.0, >= 1.0.3)
-      turbo_tests2 (>= 4.0.2)
-      version_gem (~> 1.1, >= 1.1.17)
-
-PATH
   remote: .
   specs:
-    kettle-changelog (1.0.28)
+    kettle-changelog (1.0.29)
       ast-crispr-markdown-markly (>= 7.1.1, < 9)
       kettle-dev (~> 3.1, >= 3.1.47)
       version_gem (~> 1.1, >= 1.1.17)
@@ -137,6 +87,36 @@ GEM
     gitmoji-regex (2.0.19)
       version_gem (~> 1.1, >= 1.1.17)
     json (3.3.0)
+    kettle-dev (3.1.47)
+      emoji_regex (>= 15.0)
+      kettle-gha-pins (~> 0.3, >= 0.3.25)
+      kettle-ndjson (~> 0.1, >= 0.1.29)
+      kettle-rb (~> 0.1, >= 0.1.26)
+      kettle-test (~> 2.0, >= 2.0.34)
+      ruby-progressbar (~> 1.13)
+      tty-progressbar (~> 0.18)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-gha-pins (0.3.25)
+      kettle-ndjson (~> 0.1, >= 0.1.23)
+      ruby-progressbar (~> 1.13)
+      tty-progressbar (~> 0.18)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-ndjson (0.1.29)
+      version_gem (~> 1.1, >= 1.1.17)
+    kettle-rb (0.1.26)
+    kettle-test (2.0.34)
+      appraisal2 (~> 3.0, >= 3.0.6)
+      backports (~> 3.0)
+      kettle-ndjson (~> 0.1, >= 0.1.27)
+      rspec (~> 3.0)
+      rspec-block_is_expected (~> 1.0, >= 1.0.6)
+      rspec-pending_for (~> 0.1, >= 0.1.20)
+      rspec-stubbed_env (~> 1.0, >= 1.0.20)
+      rspec_junit_formatter (~> 0.6)
+      silent_stream (~> 1.0, >= 1.0.12)
+      timecop-rspec (~> 1.0, >= 1.0.3)
+      turbo_tests2 (>= 4.0.2)
+      version_gem (~> 1.1, >= 1.1.17)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
@@ -396,11 +376,7 @@ DEPENDENCIES
   bundler-audit (~> 0.9.3)
   gitmoji-regex (~> 2.0, >= 2.0.19)
   kettle-changelog!
-  kettle-dev (~> 3.1, >= 3.1.47)!
-  kettle-gha-pins!
-  kettle-ndjson!
-  kettle-rb!
-  kettle-test (~> 2.0, >= 2.0.34)!
+  kettle-test (~> 2.0, >= 2.0.34)
   nomono (~> 1.1, >= 1.1.24)
   rake (~> 13.0)
   reek (~> 6.6, >= 6.6.0)
@@ -445,12 +421,12 @@ CHECKSUMS
   emoji_regex (15.0.0) sha256=a508b2c0bee561169564e0aec96085020c900520d335e5533fd8e78e59493829
   gitmoji-regex (2.0.19) sha256=c4b01f86e675cfc1a3e469c4cf42cf0d4f1d721c792f24ea4079639550eb07fe
   json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
-  kettle-changelog (1.0.28)
-  kettle-dev (3.1.47)
-  kettle-gha-pins (0.3.25)
-  kettle-ndjson (0.1.29)
-  kettle-rb (0.1.26)
-  kettle-test (2.0.34)
+  kettle-changelog (1.0.29)
+  kettle-dev (3.1.47) sha256=c6cb63e66690f77b1926165a70ae7f3c8d0f2203aa1d944b5145d16a272ef5c9
+  kettle-gha-pins (0.3.25) sha256=1f4651c2c4554273902d92aa23b87b1f5c3f4ef05093b76188a50ae2e90234ae
+  kettle-ndjson (0.1.29) sha256=48203226c3f97d0ecb34c72bb46b968bd69866f43a4cf8845e3a76d24248724e
+  kettle-rb (0.1.26) sha256=e1b7696be644be878ac83dd8ceb6d9465b3eefec6803fbb07ff56ddf48d28df6
+  kettle-test (2.0.34) sha256=be234cb5832ea8ad1b3ad86481cd5851ae0e2a9e400e9faae20fd873c1e0735e
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
