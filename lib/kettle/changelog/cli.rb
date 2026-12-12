@@ -26,7 +26,7 @@ module Kettle
       # Matches an ATX heading at H4 or deeper (####, #####, ...)
       DEEP_HEADING_RE = /^\#{4,}\s/
       # Matches the canonical release-tag row emitted for each release section.
-      TAG_REFERENCE_USAGE_RE = /^ {0,3}- TAG: \[v(#{CHANGELOG_VERSION_PATTERN_SOURCE})\]\[\1t\]\s*$/o
+      TAG_REFERENCE_USAGE_RE = /^ {0,3}- TAG: \[([^\]]+)\]\[(#{CHANGELOG_VERSION_PATTERN_SOURCE})t\]\s*$/o
 
       # Initialize the changelog CLI
       # Sets up paths for CHANGELOG.md and coverage.json
@@ -36,9 +36,11 @@ module Kettle
       # @param reformat_only [Boolean] when true, normalize structure without release-state planning
       # @param historical_backfill_version [String, nil] tagged release to document without moving Unreleased entries
       # @param version [String, nil] explicit version override for gems without a literal VERSION constant
+      # @param tag_prefix [String] prefix prepended to release versions (default: v)
       # @param yes [Boolean] when true, approve the selected release plan without prompting
-      def initialize(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil)
+      def initialize(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil, tag_prefix: ENV.fetch("K_CHANGELOG_TAG_PREFIX", "v"), **options)
         @root = root
+        @tag_prefix = tag_prefix
         @changelog_path = resolved_changelog_path
         @coverage_root = resolved_coverage_root
         @coverage_gemfile = resolved_coverage_gemfile(coverage_gemfile)
@@ -117,7 +119,7 @@ module Kettle
 
         new_section = +""
         new_section << "## [#{version}] - #{today}\n"
-        new_section << "- TAG: [v#{version}][#{version}t]\n"
+        new_section << "- TAG: [#{tag_for(version)}][#{version}t]\n"
         new_section << "- #{line_cov_line}\n" if line_cov_line
         new_section << "- #{branch_cov_line}\n" if branch_cov_line
         new_section << "- #{yard_line}\n" if yard_line
@@ -292,7 +294,9 @@ module Kettle
       def release_tag_for_version(version)
         return nil if version.to_s.empty?
 
-        ["v#{version}", version.to_s].find { |tag| git_ref_exists?("refs/tags/#{tag}^{commit}") }
+        recorded = historical_tag(File.file?(@changelog_path) ? File.read(@changelog_path) : "", version)
+        candidates = recorded ? [recorded] : [tag_for(version), "v#{version}", version.to_s].uniq
+        candidates.find { |tag| git_ref_exists?("refs/tags/#{tag}^{commit}") }
       end
 
       def default_branch_ref
@@ -502,7 +506,7 @@ module Kettle
 
         section = <<~MD
           ## [#{version}] - #{date}
-          - TAG: [v#{version}][#{version}t]
+          - TAG: [#{tag_for(version)}][#{version}t]
 
           ### Changed
 
@@ -523,7 +527,7 @@ module Kettle
       end
 
       def tagged_release_date(version)
-        tag = "v#{version}"
+        tag = tag_for(version)
         output, status = Open3.capture2("git", "log", "-1", "--format=%as", tag, chdir: @root)
         abort("Local git tag #{tag} is required to backfill a historical release section") unless status.success? && !output.strip.empty?
 
@@ -612,7 +616,7 @@ module Kettle
           next_i += 1
         end
         # Now next_i points to the next section heading or EOF
-        before = lines[0..(start_i - 1)].join
+        before = lines[0...start_i].join
         unreleased_body = lines[(start_i + 1)..(next_i - 1)] || []
         after_lines = lines[next_i..] || []
 
@@ -660,7 +664,7 @@ module Kettle
 
         release_section = +""
         release_section << "## [#{prepared_version}] - #{today}\n"
-        release_section << "- TAG: [v#{prepared_version}][#{prepared_version}t]\n"
+        release_section << "- TAG: [#{historical_tag(changelog, prepared_version) || tag_for(prepared_version)}][#{prepared_version}t]\n"
         release_section << "- #{line_cov_line}\n" if line_cov_line
         release_section << "- #{branch_cov_line}\n" if branch_cov_line
         release_section << "- #{yard_line}\n" if yard_line
@@ -1229,11 +1233,13 @@ module Kettle
         # to avoid accidentally picking up body content.
         scan_start = lines.index { |l| l.start_with?(UNRELEASED_SECTION_HEADING) } || lines.length
         t_versions = {}
+        tag_names = {}
         non_t_tag_refs = {}
         lines[scan_start..].to_a.each do |l|
           # Case A: explicit tag ref key like [1.2.3t]: ...
           if (m = l.match(/^\[(#{CHANGELOG_VERSION_PATTERN_SOURCE})t\]:\s+(\S+)/o))
             t_versions[m[1]] = true
+            tag_names[m[1]] = m[2][%r{/(?:releases/)?tags?/([^\s?#]+)}, 1]
             next
           end
           # Case B: non-t ref that nevertheless points to a tag URL (GitHub or GitLab)
@@ -1241,10 +1247,11 @@ module Kettle
             url = m2[2]
             # Accept only when the URL clearly points to a tag for the SAME version
             # Support both GitHub and GitLab style tag URLs
-            if (murl = url.match(%r{/(?:releases/)?tags?/v(#{CHANGELOG_VERSION_PATTERN_SOURCE})}io))
-              version_in_url = murl[1]
+            if (murl = url.match(%r{/(?:releases/)?tags?/([^\s/?#]*?)(#{CHANGELOG_VERSION_PATTERN_SOURCE})(?:[?#]|\z)}io))
+              version_in_url = murl[2]
               if version_in_url == m2[1]
                 non_t_tag_refs[m2[1]] = url
+                tag_names[m2[1]] = "#{murl[1]}#{murl[2]}"
               end
             end
           end
@@ -1270,7 +1277,7 @@ module Kettle
             k += 1 while k < lines.length && lines[k].strip == ""
             unless k < lines.length && lines[k].lstrip.start_with?("- TAG:")
               out << "\n"
-              out << "- TAG: [v#{ver}][#{ver}t]\n"
+              out << "- TAG: [#{tag_names[ver] || "v#{ver}"}][#{ver}t]\n"
               out << "\n"
             end
             # Skip any existing blank lines following the heading to avoid duplicate spacing
@@ -1289,7 +1296,7 @@ module Kettle
               if needs_tag
                 out << (line.end_with?("\n") ? line : line + "\n")
                 out << "\n"
-                out << "- TAG: [v#{ver2}][#{ver2}t]\n"
+                out << "- TAG: [#{tag_names[ver2] || "v#{ver2}"}][#{ver2}t]\n"
                 out << "\n"
                 i = k
                 next
@@ -1328,7 +1335,7 @@ module Kettle
           to = Regexp.last_match(4)
           "https://github.com/#{o}/#{r}/compare/#{from}...#{to}"
         end
-        content = content.gsub(%r{https://gitlab\.com/([^/]+)/([^/]+)/-/tags/(v[^\s\]]+)}) do
+        content = content.gsub(%r{https://gitlab\.com/([^/]+)/([^/]+)/-/tags/([^\s\]]+)}) do
           o = owner || Regexp.last_match(1)
           r = repo || Regexp.last_match(2)
           tag = Regexp.last_match(3)
@@ -1337,6 +1344,7 @@ module Kettle
 
         # Append or update the bottom reference links
         lines = content.lines
+        new_release_tag = historical_tag(content, new_version) || tag_for(new_version)
 
         # Identify the true start of the footer reference block: the line with the [Unreleased] link-ref.
         # Do NOT assume the first link-ref after the Unreleased heading starts the footer, because
@@ -1347,7 +1355,7 @@ module Kettle
 
         # Ensure Unreleased points to GitHub compare from new tag to HEAD
         if owner && repo
-          unreleased_ref = "[Unreleased]: https://github.com/#{owner}/#{repo}/compare/v#{new_version}...HEAD\n"
+          unreleased_ref = "[Unreleased]: https://github.com/#{owner}/#{repo}/compare/#{new_release_tag}...HEAD\n"
           # Update an existing Unreleased ref only if it appears after Unreleased heading; otherwise append
           idx = nil
           lines.each_with_index do |l, i|
@@ -1367,13 +1375,13 @@ module Kettle
           add_missing_tag_link_refs!(lines, owner, repo, except: new_version)
 
           # Add compare link for the new version
-          from = prev_version ? "v#{prev_version}" : detect_initial_compare_base(lines)
-          new_compare = "[#{new_version}]: https://github.com/#{owner}/#{repo}/compare/#{from}...v#{new_version}\n"
+          from = prev_version ? (historical_tag(content, prev_version) || tag_for(prev_version)) : detect_initial_compare_base(lines)
+          new_compare = "[#{new_version}]: https://github.com/#{owner}/#{repo}/compare/#{from}...#{new_release_tag}\n"
           unless lines.any? { |l| l.start_with?("[#{new_version}]:") }
             lines << new_compare
           end
           # Add tag link for the new version
-          new_tag = "[#{new_version}t]: https://github.com/#{owner}/#{repo}/releases/tag/v#{new_version}\n"
+          new_tag = "[#{new_version}t]: https://github.com/#{owner}/#{repo}/releases/tag/#{new_release_tag}\n"
           unless lines.any? { |l| l.start_with?("[#{new_version}t]:") }
             lines << new_tag
           end
@@ -1426,27 +1434,44 @@ module Kettle
       # prepared.
       def add_missing_tag_link_refs!(lines, owner, repo, except: nil)
         tag_versions = lines.filter_map do |line|
-          line.match(TAG_REFERENCE_USAGE_RE)&.[](1)
+          match = line.match(TAG_REFERENCE_USAGE_RE)
+          [match[2], match[1]] if match
         end.uniq
 
-        tag_versions.each do |version|
+        tag_versions.each do |version, tag|
           next if version == except
           next if lines.any? { |line| line.start_with?("[#{version}t]:") }
-          unless local_release_tag?(version)
-            warn("kettle-changelog: local git tag v#{version} is absent; leaving its TAG reference unresolved")
+          unless local_release_tag?(tag)
+            warn("kettle-changelog: local git tag #{tag} is absent; leaving its TAG reference unresolved")
             next
           end
 
-          lines << "[#{version}t]: https://github.com/#{owner}/#{repo}/releases/tag/v#{version}\n"
+          lines << "[#{version}t]: https://github.com/#{owner}/#{repo}/releases/tag/#{tag}\n"
         end
       end
 
-      def local_release_tag?(version)
+      def local_release_tag?(tag)
         @local_release_tags ||= begin
-          output, status = Open3.capture2e("git", "tag", "--list", "v*", chdir: @root)
+          output, status = Open3.capture2e("git", "tag", "--list", chdir: @root)
           status.success? ? output.lines.map(&:strip) : []
         end
-        @local_release_tags.include?("v#{version}")
+        @local_release_tags.include?(tag)
+      end
+
+      def tag_for(version)
+        "#{@tag_prefix}#{version}"
+      end
+
+      def historical_tag(content, version)
+        escaped = Regexp.escape(version)
+        section = content.match(/^## \[#{escaped}\][^\n]*\n(.*?)(?=^## |\z)/m)&.[](1)
+        row = section.to_s.match(/^\s*- TAG: \[([^\]]+)\]\[#{escaped}t\]/)
+        return row[1] if row
+
+        reference = content.match(/^\[#{escaped}t?\]:\s+\S*\/(?:releases\/)?tags?\/([^\s?#]+)/)
+        return reference[1] if reference
+
+        content.match(/^\[#{escaped}\]:\s+\S*\/compare\/\S*?\.\.\.([^\s?#]+)/)&.[](1)
       end
 
       # Ensure every Markdown atx-style heading line (e.g., "# ", "## ") has exactly one blank line

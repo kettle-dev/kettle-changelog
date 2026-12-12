@@ -1609,7 +1609,7 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
 
     it "backfills historical tag refs for existing TAG rows" do
       cli = described_class.new(strict: false)
-      allow(cli).to receive(:local_release_tag?).with("3.0.0.rc3").and_return(true)
+      allow(cli).to receive(:local_release_tag?).with("v3.0.0.rc3").and_return(true)
       input = <<~TXT
         ## [3.0.0.rc3] - 2026-06-20
 
@@ -1626,7 +1626,7 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
 
     it "warns without inventing a tag reference when a historical tag is absent" do
       cli = described_class.new(strict: false)
-      allow(cli).to receive(:local_release_tag?).with("3.0.0.rc3").and_return(false)
+      allow(cli).to receive(:local_release_tag?).with("v3.0.0.rc3").and_return(false)
       input = <<~TXT
         ## [3.0.0.rc3] - 2026-06-20
 
@@ -2134,6 +2134,35 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
   end
 
   describe "tag suffix transformation" do
+    it "uses the recorded namespaced tag when normalizing legacy headings" do
+      cli = described_class.new(strict: false)
+      input = "## [1.2.3] ([tag][1.2.3t])\n\n[Unreleased]: https://example.com\n[1.2.3t]: https://github.com/acme/demo/releases/tag/demo-v1.2.3\n"
+      expect(cli.send(:convert_heading_tag_suffix_to_list, input)).to include("- TAG: [demo-v1.2.3][1.2.3t]")
+    end
+
+    it "uses the recorded tag for the previous release across namespace changes" do
+      cli = described_class.new(strict: false, tag_prefix: "v")
+      input = "## [Unreleased]\n\n## [1.2.3]\n\n- TAG: [demo-v1.2.3][1.2.3t]\n\n[Unreleased]: https://example.com\n[1.2.3t]: https://github.com/acme/demo/releases/tag/demo-v1.2.3\n"
+      result = cli.send(:update_link_refs, input, "acme", "demo", "1.2.3", "1.2.4")
+      expect(result).to include("compare/demo-v1.2.3...v1.2.4", "releases/tag/demo-v1.2.3")
+    end
+
+    it "reads a historical tag from a compare link when no tag row exists" do
+      cli = described_class.new(strict: false, tag_prefix: "demo-v")
+      input = "## [Unreleased]\n\n## [1.2.3]\n\n[Unreleased]: https://example.com\n[1.2.3]: https://github.com/acme/demo/compare/v1.2.2...v1.2.3\n"
+      result = cli.send(:update_link_refs, input, "acme", "demo", "1.2.3", "1.2.4")
+      expect(result).to include("compare/v1.2.3...demo-v1.2.4")
+    end
+
+    it "does not substitute a colliding family tag when the recorded tag is missing" do
+      mkproj do |root|
+        File.write(File.join(root, "CHANGELOG.md"), "## [1.2.3]\n\n- TAG: [demo-v1.2.3][1.2.3t]\n")
+        cli = described_class.new(strict: false, root: root, tag_prefix: "demo-v")
+        allow(cli).to receive(:git_ref_exists?) { |ref| ref.include?("refs/tags/v1.2.3") }
+        expect(cli.send(:release_tag_for_version, "1.2.3")).to be_nil
+      end
+    end
+
     it "moves ([tag][Xt]) from heading suffix into first list item under heading using fixtures" do
       cli = described_class.new(strict: false)
       heading_style = File.read(File.join(__dir__, "..", "..", "support", "fixtures", "CHANGELOG_HEADING_TAGS.md"))
@@ -2144,6 +2173,27 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
   end
 
   describe "#backfill_historical_release!" do
+    it "backfills a namespaced tag and compares it with a historical shared tag", :real_git_adapter do
+      mkproj do |root|
+        path = File.join(root, "CHANGELOG.md")
+        File.write(path, "## [Unreleased]\n\n## [1.2.2]\n\n- TAG: [v1.2.2][1.2.2t]\n\n[Unreleased]: https://github.com/acme/demo/compare/v1.2.2...HEAD\n[1.2.2t]: https://github.com/acme/demo/releases/tag/v1.2.2\n")
+        git!(root, "init", "-q")
+        git!(root, "config", "user.email", "test@example.com")
+        git!(root, "config", "user.name", "Test")
+        git!(root, "config", "commit.gpgSign", "false")
+        git!(root, "config", "tag.gpgSign", "false")
+        git!(root, "add", ".")
+        git!(root, "commit", "-q", "-m", "release")
+        git!(root, "tag", "demo-v1.2.3")
+        allow(Kettle::Dev::CIHelpers).to receive(:repo_info).and_return(["acme", "demo"])
+
+        described_class.new(strict: false, root: root, tag_prefix: "demo-v").send(:backfill_historical_release!, "1.2.3")
+
+        changelog = File.read(path)
+        expect(changelog).to include("- TAG: [demo-v1.2.3][1.2.3t]", "- TAG: [v1.2.2][1.2.2t]")
+        expect(changelog).to include("compare/v1.2.2...demo-v1.2.3", "compare/demo-v1.2.3...HEAD", "releases/tag/demo-v1.2.3")
+      end
+    end
     it "adds a tagged release section without moving Unreleased entries" do
       mkproj do |root|
         File.write(File.join(root, "CHANGELOG.md"), <<~MD)
