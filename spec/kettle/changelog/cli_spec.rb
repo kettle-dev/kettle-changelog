@@ -2194,6 +2194,7 @@ RSpec.describe Kettle::Changelog::CLI, :check_output do
         expect(changelog).to include("compare/v1.2.2...demo-v1.2.3", "compare/demo-v1.2.3...HEAD", "releases/tag/demo-v1.2.3")
       end
     end
+
     it "adds a tagged release section without moving Unreleased entries" do
       mkproj do |root|
         File.write(File.join(root, "CHANGELOG.md"), <<~MD)
