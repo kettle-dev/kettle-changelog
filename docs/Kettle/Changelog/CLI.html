@@ -1,18 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>
   Class: Kettle::Changelog::CLI
   
     &mdash; Documentation by YARD 0.9.45
   
 </title>
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  })();
+</script>
 
   <link rel="stylesheet" href="../../css/style.css" type="text/css">
 
   <link rel="stylesheet" href="../../css/common.css" type="text/css">
+
+  <link rel="stylesheet" href="../../css/yard_galtzo.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Kettle::Changelog::CLI";
@@ -24,19 +37,81 @@
 
   <script type="text/javascript" charset="utf-8" src="../../js/app.js"></script>
 
+  <script type="text/javascript" charset="utf-8" src="../../js/yard_galtzo.js"></script>
+
 
   </head>
-  <body>
+  <body class="yard-galtzo-page">
     <div id="main_progress" aria-hidden="true"></div>
 
-    <div class="nav_wrap">
-      <iframe id="nav" src="../../class_list.html?1"></iframe>
-      <div id="resizer"></div>
-    </div>
+    <header class="yard-galtzo-header" role="banner">
+  <div class="yard-galtzo-header-bar">
+    <a class="yard-galtzo-wordmark" href="https://galtzo.com">
+      <span class="yard-galtzo-wordmark-mark" aria-hidden="true">G</span>
+      <span>Galtzo FLOSS</span>
+    </a>
 
-    <div id="main" tabindex="-1">
-      <div id="header">
-        <div id="menu">
+    <button type="button" class="yard-galtzo-menu-toggle" aria-expanded="false" aria-controls="yard-galtzo-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="yard-galtzo-icon-open" d="M4 7h16M4 12h16M4 17h16"/><path class="yard-galtzo-icon-close" d="M6 6l12 12M18 6L6 18"/></g></svg>
+    </button>
+
+    <div class="yard-galtzo-menu" id="yard-galtzo-menu">
+      <nav class="yard-galtzo-nav" aria-label="Galtzo navigation">
+        
+          <a
+            href="https://galtzo.com"
+            class=""
+            
+          >Galtzo</a>
+        
+          <a
+            href="../../index.html"
+            class="is-active"
+            aria-current="page"
+          >Docs</a>
+        
+          <a
+            href="https://github.com/galtzo-floss"
+            class=""
+            
+          >GitHub</a>
+        
+          <a
+            href="https://rubygems.org/profiles/pboling"
+            class=""
+            
+          >RubyGems</a>
+        
+          <a
+            href="https://discord.gg/3qme4XHNKN"
+            class=""
+            
+          >Discord</a>
+        
+      </nav>
+
+      <div class="yard-galtzo-theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="yard-galtzo-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" class="yard-galtzo-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+</header>
+
+
+    <div class="yard-galtzo-workspace">
+      <div class="nav_wrap">
+        <iframe id="nav" title="Documentation navigation" src="../../class_list.html?1"></iframe>
+        <div id="resizer"></div>
+      </div>
+
+      <div id="main" tabindex="-1">
+        <div id="header">
+          <div id="menu">
   
     <a href="../../_index.html">Index (C)</a> &raquo;
     <span class='title'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span> &raquo; <span class='title'><span class='object_link'><a href="../Changelog.html" title="Kettle::Changelog (module)">Changelog</a></span></span>
@@ -45,7 +120,7 @@
   
 </div>
 
-        <div id="search">
+          <div id="search">
   
     <a class="full_list_link" id="class_list_link"
         href="../../class_list.html">
@@ -58,10 +133,10 @@
     </a>
   
 </div>
-        <div class="clear"></div>
-      </div>
+          <div class="clear"></div>
+        </div>
 
-      <div id="content"><h1>Class: Kettle::Changelog::CLI
+        <div id="content"><h1>Class: Kettle::Changelog::CLI
   
   
   
@@ -192,7 +267,7 @@ includes coverage and YARD stats, and updates link references.</p>
 
 </div>
         </dt>
-        <dd><pre class="code"><span class='tstring'><span class='regexp_beg'>/</span><span class='tstring_content'>^ {0,3}- TAG: \[v(</span><span class='embexpr_beg'>#{</span><span class='const'><span class='object_link'><a href="#CHANGELOG_VERSION_PATTERN_SOURCE-constant" title="Kettle::Changelog::CLI::CHANGELOG_VERSION_PATTERN_SOURCE (constant)">CHANGELOG_VERSION_PATTERN_SOURCE</a></span></span><span class='embexpr_end'>}</span><span class='tstring_content'>)\]\[\1t\]\s*$</span><span class='regexp_end'>/o</span></span></pre></dd>
+        <dd><pre class="code"><span class='tstring'><span class='regexp_beg'>/</span><span class='tstring_content'>^ {0,3}- TAG: \[([^\]]+)\]\[(</span><span class='embexpr_beg'>#{</span><span class='const'><span class='object_link'><a href="#CHANGELOG_VERSION_PATTERN_SOURCE-constant" title="Kettle::Changelog::CLI::CHANGELOG_VERSION_PATTERN_SOURCE (constant)">CHANGELOG_VERSION_PATTERN_SOURCE</a></span></span><span class='embexpr_end'>}</span><span class='tstring_content'>)t\]\s*$</span><span class='regexp_end'>/o</span></span></pre></dd>
       
     </dl>
   
@@ -214,7 +289,7 @@ includes coverage and YARD stats, and updates link references.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil)  &#x21d2; CLI </a>
+      <a href="#initialize-instance_method" title="#initialize (instance method)">#<strong>initialize</strong>(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil, tag_prefix: ENV.fetch(&quot;K_CHANGELOG_TAG_PREFIX&quot;, &quot;v&quot;), **options)  &#x21d2; CLI </a>
     
 
     
@@ -338,7 +413,7 @@ includes coverage and YARD stats, and updates link references.</p>
     <div class="method_details first">
   <h3 class="signature first" id="initialize-instance_method">
   
-    #<strong>initialize</strong>(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil)  &#x21d2; <tt><span class='object_link'><a href="" title="Kettle::Changelog::CLI (class)">CLI</a></span></tt> 
+    #<strong>initialize</strong>(strict: true, enforce_coverage_thresholds: true, update_prep: false, reformat_only: false, historical_backfill_version: nil, version: nil, root: Kettle::Dev::CIHelpers.project_root, refresh_cache: false, yes: false, event_stream: nil, coverage_gemfile: nil, tag_prefix: ENV.fetch(&quot;K_CHANGELOG_TAG_PREFIX&quot;, &quot;v&quot;), **options)  &#x21d2; <tt><span class='object_link'><a href="" title="Kettle::Changelog::CLI (class)">CLI</a></span></tt> 
   
 
   
@@ -460,6 +535,23 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
   
     <li>
       
+        <span class='name'>tag_prefix</span>
+      
+      
+        <span class='type'>(<tt>String</tt>)</span>
+      
+      
+        <em class="default">(defaults to: <tt>ENV.fetch(&quot;K_CHANGELOG_TAG_PREFIX&quot;, &quot;v&quot;)</tt>)</em>
+      
+      
+        &mdash;
+        <div class='inline'><p>prefix prepended to release versions (default: v)</p>
+</div>
+      
+    </li>
+  
+    <li>
+      
         <span class='name'>yes</span>
       
       
@@ -484,7 +576,6 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
       <pre class="lines">
 
 
-40
 41
 42
 43
@@ -499,13 +590,16 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
 52
 53
 54
-55</pre>
+55
+56
+57</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 40</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 41</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>enforce_coverage_thresholds:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>update_prep:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>reformat_only:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>historical_backfill_version:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>version:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>root:</span> <span class='const'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'>Dev</span><span class='op'>::</span><span class='const'>CIHelpers</span><span class='period'>.</span><span class='id identifier rubyid_project_root'>project_root</span><span class='comma'>,</span> <span class='label'>refresh_cache:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>yes:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>event_stream:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>coverage_gemfile:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>enforce_coverage_thresholds:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>update_prep:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>reformat_only:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>historical_backfill_version:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>version:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>root:</span> <span class='const'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'>Dev</span><span class='op'>::</span><span class='const'>CIHelpers</span><span class='period'>.</span><span class='id identifier rubyid_project_root'>project_root</span><span class='comma'>,</span> <span class='label'>refresh_cache:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>yes:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>event_stream:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>coverage_gemfile:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>tag_prefix:</span> <span class='const'>ENV</span><span class='period'>.</span><span class='id identifier rubyid_fetch'>fetch</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>K_CHANGELOG_TAG_PREFIX</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>v</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
   <span class='ivar'>@root</span> <span class='op'>=</span> <span class='id identifier rubyid_root'><span class='object_link'><a href="../../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span>
+  <span class='ivar'>@tag_prefix</span> <span class='op'>=</span> <span class='id identifier rubyid_tag_prefix'>tag_prefix</span>
   <span class='ivar'>@changelog_path</span> <span class='op'>=</span> <span class='id identifier rubyid_resolved_changelog_path'>resolved_changelog_path</span>
   <span class='ivar'>@coverage_root</span> <span class='op'>=</span> <span class='id identifier rubyid_resolved_coverage_root'>resolved_coverage_root</span>
   <span class='ivar'>@coverage_gemfile</span> <span class='op'>=</span> <span class='id identifier rubyid_resolved_coverage_gemfile'>resolved_coverage_gemfile</span><span class='lparen'>(</span><span class='id identifier rubyid_coverage_gemfile'>coverage_gemfile</span><span class='rparen'>)</span>
@@ -547,12 +641,12 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
       <pre class="lines">
 
 
-178
-179
-180</pre>
+180
+181
+182</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 178</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 180</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_pending_release_status'>pending_release_status</span>
   <span class='id identifier rubyid_release_state'>release_state</span>
@@ -577,8 +671,6 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
       <pre class="lines">
 
 
-182
-183
 184
 185
 186
@@ -631,10 +723,12 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
 233
 234
 235
-236</pre>
+236
+237
+238</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 182</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 184</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_release_state'>release_state</span>
   <span class='id identifier rubyid_changelog_present'>changelog_present</span> <span class='op'>=</span> <span class='id identifier rubyid_ensure_changelog_for_release_state!'>ensure_changelog_for_release_state!</span>
@@ -711,8 +805,6 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
       <pre class="lines">
 
 
-238
-239
 240
 241
 242
@@ -734,10 +826,12 @@ Sets up paths for CHANGELOG.md and coverage.json</p>
 258
 259
 260
-261</pre>
+261
+262
+263</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 238</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 240</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_release_state_table'>release_state_table</span><span class='lparen'>(</span><span class='id identifier rubyid_state'>state</span> <span class='op'>=</span> <span class='id identifier rubyid_release_state'>release_state</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_rows'>rows</span> <span class='op'>=</span> <span class='lbracket'>[</span>
@@ -796,8 +890,6 @@ a new version section with coverage/YARD stats, and updates all link references.
       <pre class="lines">
 
 
-63
-64
 65
 66
 67
@@ -909,10 +1001,12 @@ a new version section with coverage/YARD stats, and updates all link references.
 173
 174
 175
-176</pre>
+176
+177
+178</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 63</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/changelog/cli.rb', line 65</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_run'>run</span>
   <span class='kw'>if</span> <span class='ivar'>@reformat_only</span>
@@ -971,7 +1065,7 @@ a new version section with coverage/YARD stats, and updates all link references.
 
   <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>=</span> <span class='op'>+</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>## [</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_version'>version</span><span class='embexpr_end'>}</span><span class='tstring_content'>] - </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_today'>today</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span>
-  <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- TAG: [v</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_version'>version</span><span class='embexpr_end'>}</span><span class='tstring_content'>][</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_version'>version</span><span class='embexpr_end'>}</span><span class='tstring_content'>t]\n</span><span class='tstring_end'>&quot;</span></span>
+  <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- TAG: [</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_tag_for'>tag_for</span><span class='lparen'>(</span><span class='id identifier rubyid_version'>version</span><span class='rparen'>)</span><span class='embexpr_end'>}</span><span class='tstring_content'>][</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_version'>version</span><span class='embexpr_end'>}</span><span class='tstring_content'>t]\n</span><span class='tstring_end'>&quot;</span></span>
   <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_line_cov_line'>line_cov_line</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_line_cov_line'>line_cov_line</span>
   <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_branch_cov_line'>branch_cov_line</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_branch_cov_line'>branch_cov_line</span>
   <span class='id identifier rubyid_new_section'>new_section</span> <span class='op'>&lt;&lt;</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>- </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_yard_line'>yard_line</span><span class='embexpr_end'>}</span><span class='tstring_content'>\n</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_yard_line'>yard_line</span>
@@ -1037,12 +1131,13 @@ a new version section with coverage/YARD stats, and updates all link references.
 
 </div>
 
-      <div id="footer">
+        <div id="footer">
   Generated on Mon Aug 10 00:32:33 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.45 (ruby-4.0.6).
 </div>
 
+      </div>
     </div>
   </body>
 </html>
