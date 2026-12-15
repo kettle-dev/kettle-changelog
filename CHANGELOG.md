@@ -22,16 +22,29 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.30] - 2026-12-15
+
+- TAG: [v1.0.30][1.0.30t]
+- COVERAGE: 94.16% -- 1323/1405 lines in 9 files
+- BRANCH COVERAGE: 79.71% -- 495/621 branches in 9 files
+- 37.25% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 14 project files since the last release:
   - dependencies (8)
   - documentation (2)
   - other (4)
 
 - kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.
-
-### Deprecated
-
-### Removed
 
 ### Fixed
 
@@ -44,8 +57,6 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261213-001 - `.gitignore` no longer ignores the main `Gemfile.lock`: templating removes legacy `Gemfile.lock`, `/Gemfile.lock`, and `**/Gemfile.lock` rules, because the lockfile must be committed.
 
 - kettle-jem-template-20261213-002 - Direct-sibling Gemfile wiring now covers sibling gems checked out in a directory with a different name (for example the `ruby-openid` gem in `ruby-openid2/`), passing nomono a `subdirs:` map, so the family `*_DEV` variable resolves them locally.
-
-### Security
 
 ## [1.0.29] - 2026-12-12
 
@@ -642,7 +653,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.29...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.30...HEAD
+[1.0.30]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.29...v1.0.30
+[1.0.30t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.30
 [1.0.29]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.28...v1.0.29
 [1.0.29t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.29
 [1.0.28]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.27...v1.0.28
