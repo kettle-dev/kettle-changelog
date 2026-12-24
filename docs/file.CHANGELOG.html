@@ -145,7 +145,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 and <a href="https://tom.preston-werner.com/2022/05/23/major-version-numbers-are-not-sacred.html">yes</a>, platform and engine support are part of the <a href="https://github.com/semver/semver/issues/716#issuecomment-869336139">public API</a>.<br>
 Please file a bug if you notice a violation of semantic versioning.</p>
 
-<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-changelog/compare/v1.0.30...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/kettle-dev/kettle-changelog/compare/v1.0.31...HEAD">Unreleased</a></h2>
 
 <h3 id="added">Added</h3>
 
@@ -159,6 +159,47 @@ Please file a bug if you notice a violation of semantic versioning.</p>
 
 <h3 id="security">Security</h3>
 
+<h2 id="1031---2026-12-24">
+<a href="https://github.com/kettle-dev/kettle-changelog/compare/v1.0.30...v1.0.31">1.0.31</a> - 2026-12-24</h2>
+
+<ul>
+  <li>TAG: <a href="https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.31">v1.0.31</a>
+</li>
+  <li>COVERAGE: 94.16% – 1323/1405 lines in 9 files</li>
+  <li>BRANCH COVERAGE: 79.71% – 495/621 branches in 9 files</li>
+  <li>37.25% documented</li>
+</ul>
+
+<h3 id="added-1">Added</h3>
+
+<ul>
+  <li>kettle-jem-template-20261214-001 - Templating now adds new template defaults to <code>patterns</code> and <code>license_eye.dependency_licenses</code> in <code>.structuredmerge/kettle-jem.yml</code>, keeps project-added items, and drops only items the template itself removed (tracked under <code>config_defaults</code> in <code>.structuredmerge/kettle-jem.lock</code>). Empty <code>.github/FUNDING.yml</code> platform values (<code>open_collective</code>, <code>ko_fi</code>, <code>liberapay</code>, <code>buy_me_a_coffee</code>) are filled from configured funding values; existing values are never overwritten.</li>
+</ul>
+
+<h3 id="changed-1">Changed</h3>
+
+<ul>
+  <li>[kc] kettle-jem/template: updated 18 project files since the last release:
+    <ul>
+      <li>configuration (2)</li>
+      <li>dependencies (13)</li>
+      <li>other (2)</li>
+      <li>workflows (1)</li>
+    </ul>
+  </li>
+  <li>kettle-jem-template-20261215-001 - Default CI platforms to Linux for projects without a platform selection; macOS and Windows can be enabled in kettle-jem configuration.</li>
+  <li>kettle-jem-template-20261216-002 - Duel performance regression guards are now enabled by default for <code>full</code>-profile gems (opt out with <code>workflows.duel: false</code>), seeding a starter <code>duel/boot_duel.rb</code> (<code>duel_process</code> using <code>code:</code> for Duel 0.4.0+) when no <code>duel/**/*_duel.rb</code> benchmarks exist yet; existing projects with custom <code>duel_process</code> benchmarks should rename <code>ruby:</code> to <code>code:</code> for Duel 0.4.0.</li>
+</ul>
+
+<h3 id="fixed-1">Fixed</h3>
+
+<ul>
+  <li>kettle-jem-template-20261216-001 - <code>README.md</code> templating removes a stale duplicate <code>## 🦷 FLOSS Funding</code> section (with its dangling <code>OPENCOLLECTIVE-ORGANIZATIONS:END</code> marker and duplicate <code>[kettle-readme-backers]</code> reference) left by kettle-jem 8.0.0, and separates headings glued to a closing HTML tag so they are recognized.</li>
+  <li>kettle-jem-template-20261217-001 - Copyright notices (<code>LICENSE.md</code> and related files) collapse author name aliases from kettle-jem’s packaged defaults even when this project’s <code>.structuredmerge/kettle-jem.yml</code> predates them, removing duplicate holder lines for the same person.</li>
+  <li>kettle-jem-template-20261222-001 - <code>.gitignore</code> now ignores <code>Gemfile.local.lock</code> unanchored at any depth so local-path Bundler lockfiles in standalone gems and monorepo subgems are not accidentally committed.</li>
+  <li>kettle-jem-template-20261223-001 - Ignore Combustion internal application test logs.</li>
+</ul>
+
 <h2 id="1030---2026-12-15">
 <a href="https://github.com/kettle-dev/kettle-changelog/compare/v1.0.29...v1.0.30">1.0.30</a> - 2026-12-15</h2>
 
@@ -170,7 +211,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 14 project files since the last release:
@@ -183,7 +224,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>kettle-jem-template-20261212-003 - Update the generated Discord notifier workflow to pin sarisia/actions-status-discord v1.17.0.</li>
 </ul>
 
-<h3 id="fixed-1">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 
 <ul>
   <li>
@@ -214,13 +255,13 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20261206-002 - New optional <code>templates.include</code> / <code>templates.exclude</code> config keys layer durable per-project deviations over the template profile’s default entries; both are re-applied on every templating run. Typical use: monorepos that lint at the root can exclude member RuboCop configs (<code>exclude: [.rubocop, .rubocop.yml, .rubocop_rspec.yml]</code>) without the profile sync restoring them.</li>
 </ul>
 
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 42 project files since the last release:
@@ -237,7 +278,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>kettle-jem-template-20261210-003 - Gated <code>.github/workflows/platforms.yml</code> pull requests (macOS and Windows) on branch names (<code>platforms/*</code>, <code>macos/*</code>, <code>windows/*</code>, <code>feature/release*</code>) or <code>Release </code> PR titles — matching JRuby and TruffleRuby workflows — and documented the branch conventions in <code>CONTRIBUTING.md</code>.</li>
 </ul>
 
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 
 <ul>
   <li>
@@ -280,7 +321,7 @@ Please file a bug if you notice a violation of semantic versioning.</p>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 21 project files since the last release:
@@ -305,7 +346,7 @@ guidance on Ruby <code>&gt;= 3.2</code> (and single-threaded CLIs), recommending
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 13 project files since the last release:
@@ -329,7 +370,7 @@ convention and the <code>kettle-jem</code>-managed <code>version.rb</code> <code
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 
 <ul>
   <li>Widen <code>ast-crispr-markdown-markly</code> runtime dependency from <code>~&gt; 7.1, &gt;= 7.1.1</code> to <code>&gt;= 7.1.1, &lt; 9</code> to support StructuredMerge 8.x alongside 7.1.x.</li>
@@ -346,7 +387,7 @@ convention and the <code>kettle-jem</code>-managed <code>version.rb</code> <code
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20261025-001 - Duel performance regression guards: the<br>
@@ -355,7 +396,7 @@ schedule, the last release, and <code>rake duel</code> compares local changes, w
 the benchmarks in <code>duel/</code>.</li>
 </ul>
 
-<h3 id="changed-6">Changed</h3>
+<h3 id="changed-7">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 21 project files since the last release:
@@ -383,14 +424,14 @@ Windows) out of <code>.github/workflows/current.yml</code> into <code>.github/wo
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 
 <ul>
   <li>
 <code>KeyedEntryUpserter</code> accepts <code>merge_legacy: true</code> to fold matching legacy entries into an existing keyed entry instead of raising.</li>
 </ul>
 
-<h3 id="changed-7">Changed</h3>
+<h3 id="changed-8">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/template: updated 23 project files since the last release:
@@ -420,7 +461,7 @@ and badges; <code>SECURITY.md</code> now directs vulnerability reports to GitHub
 Vulnerability Reporting.</li>
 </ul>
 
-<h3 id="fixed-3">Fixed</h3>
+<h3 id="fixed-4">Fixed</h3>
 
 <ul>
   <li>
@@ -438,7 +479,7 @@ Vulnerability Reporting.</li>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="fixed-4">Fixed</h3>
+<h3 id="fixed-5">Fixed</h3>
 
 <ul>
   <li>
@@ -457,7 +498,7 @@ Vulnerability Reporting.</li>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-8">Changed</h3>
+<h3 id="changed-9">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 10 project files since the last release:
@@ -485,7 +526,7 @@ Vulnerability Reporting.</li>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="fixed-5">Fixed</h3>
+<h3 id="fixed-6">Fixed</h3>
 
 <ul>
   <li>coverage: fail (strict) or warn instead of recording “0.00% – 0/0 lines in 0 files” when the coverage run tracked no files, which silently hid a misconfigured monorepo root for fourteen releases</li>
@@ -502,7 +543,7 @@ Vulnerability Reporting.</li>
   <li>37.25% documented</li>
 </ul>
 
-<h3 id="changed-9">Changed</h3>
+<h3 id="changed-10">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 12 project files:
@@ -519,7 +560,7 @@ Vulnerability Reporting.</li>
   </li>
 </ul>
 
-<h3 id="fixed-6">Fixed</h3>
+<h3 id="fixed-7">Fixed</h3>
 
 <ul>
   <li>Adding an entry to a bare scaffolded <code>CHANGELOG.md</code> (e.g. from <code>bundle gem</code>, with an empty <code>## [Unreleased]</code>) now creates the missing <code>### Section</code> in Keep a Changelog order instead of raising, for both <code>EntryAdder</code> and <code>KeyedEntryUpserter</code>.</li>
@@ -536,7 +577,7 @@ Vulnerability Reporting.</li>
   <li>36.73% documented</li>
 </ul>
 
-<h3 id="fixed-7">Fixed</h3>
+<h3 id="fixed-8">Fixed</h3>
 
 <ul>
   <li>TransferMerger no longer removes excluded transfer keys from released version sections; pruning is limited to Unreleased (structuredmerge/structuredmerge-ruby#151).</li>
@@ -553,7 +594,7 @@ Vulnerability Reporting.</li>
   <li>36.73% documented</li>
 </ul>
 
-<h3 id="fixed-8">Fixed</h3>
+<h3 id="fixed-9">Fixed</h3>
 
 <ul>
   <li>Support slash-separated release dates (e.g. <code>## 3.14.0 / 2026-07-26</code>) during release extraction.</li>
@@ -570,13 +611,13 @@ Vulnerability Reporting.</li>
   <li>36.73% documented</li>
 </ul>
 
-<h3 id="added-4">Added</h3>
+<h3 id="added-5">Added</h3>
 
 <ul>
   <li>Extract a selected changelog release as structured JSON with <code>--release</code> or <code>--latest</code>, including matching major and minor version ranges.</li>
 </ul>
 
-<h3 id="changed-10">Changed</h3>
+<h3 id="changed-11">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 11 project files:
@@ -604,7 +645,7 @@ Vulnerability Reporting.</li>
   <li>36.36% documented</li>
 </ul>
 
-<h3 id="added-5">Added</h3>
+<h3 id="added-6">Added</h3>
 
 <ul>
   <li>
@@ -622,7 +663,7 @@ Vulnerability Reporting.</li>
   <li>37.84% documented</li>
 </ul>
 
-<h3 id="changed-11">Changed</h3>
+<h3 id="changed-12">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 10 project files:
@@ -652,7 +693,7 @@ Vulnerability Reporting.</li>
   <li>37.84% documented</li>
 </ul>
 
-<h3 id="changed-12">Changed</h3>
+<h3 id="changed-13">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 23 project files:
@@ -682,7 +723,7 @@ Vulnerability Reporting.</li>
   <li>37.84% documented</li>
 </ul>
 
-<h3 id="fixed-9">Fixed</h3>
+<h3 id="fixed-10">Fixed</h3>
 
 <ul>
   <li>Coverage failure reports point at the kettle-test log: when the fresh-coverage kettle-test run fails, the raised error names the newest tmp/kettle-test/turbo_tests2-*.log and its rspec summary (N examples, M failures) instead of only the exit status.</li>
@@ -699,7 +740,7 @@ Vulnerability Reporting.</li>
   <li>37.84% documented</li>
 </ul>
 
-<h3 id="fixed-10">Fixed</h3>
+<h3 id="fixed-11">Fixed</h3>
 
 <ul>
   <li>
@@ -721,7 +762,7 @@ Vulnerability Reporting.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="changed-13">Changed</h3>
+<h3 id="changed-14">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 4 project files:
@@ -747,7 +788,7 @@ Vulnerability Reporting.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="changed-14">Changed</h3>
+<h3 id="changed-15">Changed</h3>
 
 <ul>
   <li>
@@ -780,7 +821,7 @@ Vulnerability Reporting.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="changed-15">Changed</h3>
+<h3 id="changed-16">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 10 project files:
@@ -798,7 +839,7 @@ Vulnerability Reporting.</li>
   </li>
 </ul>
 
-<h3 id="fixed-11">Fixed</h3>
+<h3 id="fixed-12">Fixed</h3>
 
 <ul>
   <li>prepare-release (strict coverage): delete the stale Appraisal-generated coverage lockfile (gemfiles/coverage.gemfile.lock) before running the coverage child. That lockfile is a gitignored local artifact that drifts after dependency bumps; a stale pin killed the coverage bundle with an opaque Bundler::GemNotFound (observed: kettle-rb 0.1.16 pinned while 0.1.17 was the only installed/source version). Deleting it mirrors rake appraisal:reset for exactly this lockfile, so the coverage bundle re-resolves fresh from the gemfile.</li>
@@ -815,7 +856,7 @@ Vulnerability Reporting.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="added-6">Added</h3>
+<h3 id="added-7">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20260913-001 - Templating now also surfaces a review<br>
@@ -826,7 +867,7 @@ dependency doesn’t support one or more of this project’s declared<br>
 engine support needs.</li>
 </ul>
 
-<h3 id="changed-16">Changed</h3>
+<h3 id="changed-17">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 15 project files:
@@ -845,7 +886,7 @@ engine support needs.</li>
   </li>
 </ul>
 
-<h3 id="fixed-12">Fixed</h3>
+<h3 id="fixed-13">Fixed</h3>
 
 <ul>
   <li>Run YARD binstubs through Ruby so release metadata checks work on Windows without Unix executable bits.</li>
@@ -862,7 +903,7 @@ engine support needs.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="fixed-13">Fixed</h3>
+<h3 id="fixed-14">Fixed</h3>
 
 <ul>
   <li>
@@ -884,7 +925,7 @@ engine support needs.</li>
   <li>38.89% documented</li>
 </ul>
 
-<h3 id="fixed-14">Fixed</h3>
+<h3 id="fixed-15">Fixed</h3>
 
 <ul>
   <li>
@@ -906,7 +947,7 @@ engine support needs.</li>
   <li>39.39% documented</li>
 </ul>
 
-<h3 id="fixed-15">Fixed</h3>
+<h3 id="fixed-16">Fixed</h3>
 
 <ul>
   <li>Backfill missing release-tag Markdown references only when the matching local Git tag exists.</li>
@@ -923,7 +964,7 @@ engine support needs.</li>
   <li>37.50% documented</li>
 </ul>
 
-<h3 id="changed-17">Changed</h3>
+<h3 id="changed-18">Changed</h3>
 
 <ul>
   <li>[kc] kettle-jem/prepare: updated 9 project files:
@@ -953,7 +994,7 @@ engine support needs.</li>
   <li>37.50% documented</li>
 </ul>
 
-<h3 id="fixed-16">Fixed</h3>
+<h3 id="fixed-17">Fixed</h3>
 
 <ul>
   <li>Prevent release-target K_CHANGELOG_* overrides from leaking into nested coverage test processes.</li>
@@ -970,7 +1011,7 @@ engine support needs.</li>
   <li>38.71% documented</li>
 </ul>
 
-<h3 id="changed-18">Changed</h3>
+<h3 id="changed-19">Changed</h3>
 
 <ul>
   <li>Add structural [kc]-keyed upserts for maintenance changelog entries.</li>
@@ -987,13 +1028,13 @@ engine support needs.</li>
   <li>42.31% documented</li>
 </ul>
 
-<h3 id="added-7">Added</h3>
+<h3 id="added-8">Added</h3>
 
 <ul>
   <li>Expose structural transfer-entry merging for consumers that replay kettle-jem template history without duplicating Markdown traversal.</li>
 </ul>
 
-<h3 id="fixed-17">Fixed</h3>
+<h3 id="fixed-18">Fixed</h3>
 
 <ul>
   <li>Preserve family-local dependency wiring during aggregate coverage runs.</li>
@@ -1010,7 +1051,7 @@ engine support needs.</li>
   <li>47.62% documented</li>
 </ul>
 
-<h3 id="added-8">Added</h3>
+<h3 id="added-9">Added</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-005 - README Support &amp; Community links now<br>
@@ -1028,7 +1069,7 @@ RSpec helpers provided by <code>kettle-test</code>.</p>
   <li>Provide a minimal release bundle for standalone kettle-changelog bootstrapping.</li>
 </ul>
 
-<h3 id="changed-19">Changed</h3>
+<h3 id="changed-20">Changed</h3>
 
 <ul>
   <li>kettle-jem-template-20260716-002 - Gemspecs now ship fewer repository-only<br>
@@ -1045,7 +1086,7 @@ installing the main Gemfile bundle.</li>
 use ClickGems instead of BestGems.</li>
 </ul>
 
-<h3 id="fixed-18">Fixed</h3>
+<h3 id="fixed-19">Fixed</h3>
 
 <ul>
   <li>kettle-jem-template-20260720-003 - StructuredMerge Git diff driver config now<br>

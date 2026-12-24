@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.31] - 2026-12-24
+
+- TAG: [v1.0.31][1.0.31t]
+- COVERAGE: 94.16% -- 1323/1405 lines in 9 files
+- BRANCH COVERAGE: 79.71% -- 495/621 branches in 9 files
+- 37.25% documented
+
+### Added
+
 - kettle-jem-template-20261214-001 - Templating now adds new template defaults to `patterns` and `license_eye.dependency_licenses` in `.structuredmerge/kettle-jem.yml`, keeps project-added items, and drops only items the template itself removed (tracked under `config_defaults` in `.structuredmerge/kettle-jem.lock`). Empty `.github/FUNDING.yml` platform values (`open_collective`, `ko_fi`, `liberapay`, `buy_me_a_coffee`) are filled from configured funding values; existing values are never overwritten.
 
 ### Changed
@@ -33,18 +52,12 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261215-001 - Default CI platforms to Linux for projects without a platform selection; macOS and Windows can be enabled in kettle-jem configuration.
 - kettle-jem-template-20261216-002 - Duel performance regression guards are now enabled by default for `full`-profile gems (opt out with `workflows.duel: false`), seeding a starter `duel/boot_duel.rb` (`duel_process` using `code:` for Duel 0.4.0+) when no `duel/**/*_duel.rb` benchmarks exist yet; existing projects with custom `duel_process` benchmarks should rename `ruby:` to `code:` for Duel 0.4.0.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - kettle-jem-template-20261216-001 - `README.md` templating removes a stale duplicate `## 🦷 FLOSS Funding` section (with its dangling `OPENCOLLECTIVE-ORGANIZATIONS:END` marker and duplicate `[kettle-readme-backers]` reference) left by kettle-jem 8.0.0, and separates headings glued to a closing HTML tag so they are recognized.
 - kettle-jem-template-20261217-001 - Copyright notices (`LICENSE.md` and related files) collapse author name aliases from kettle-jem's packaged defaults even when this project's `.structuredmerge/kettle-jem.yml` predates them, removing duplicate holder lines for the same person.
 - kettle-jem-template-20261222-001 - `.gitignore` now ignores `Gemfile.local.lock` unanchored at any depth so local-path Bundler lockfiles in standalone gems and monorepo subgems are not accidentally committed.
 - kettle-jem-template-20261223-001 - Ignore Combustion internal application test logs.
-
-### Security
 
 ## [1.0.30] - 2026-12-15
 
@@ -669,7 +682,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.30...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.31...HEAD
+[1.0.31]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.30...v1.0.31
+[1.0.31t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.31
 [1.0.30]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.29...v1.0.30
 [1.0.30t]: https://github.com/kettle-dev/kettle-changelog/releases/tag/v1.0.30
 [1.0.29]: https://github.com/kettle-dev/kettle-changelog/compare/v1.0.28...v1.0.29
