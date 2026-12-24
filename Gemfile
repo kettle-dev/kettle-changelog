@@ -18,7 +18,7 @@ git_source(:gitlab) { |repo_name| "https://gitlab.com/#{repo_name}" }
 # Include dependencies from kettle-changelog.gemspec
 gemspec
 
-gem "kettle-family", "~> 1.3", ">= 1.3.81"
+gem "kettle-family", "~> 1.3", ">= 1.3.84"
 
 # Local workspace dependency wiring for *_local.gemfile overrides
 gem "nomono", "~> 1.1", ">= 1.1.26", require: false # ruby >= 3.2.0
@@ -91,7 +91,7 @@ if direct_sibling_gems.any? &&
 
     eval_nomono_gems(
       gems: direct_sibling_gems,
-      requirements: {"kettle-dev" => ["~> 3.1", ">= 3.1.49"], "kettle-test" => ["~> 2.0", ">= 2.0.36"]},
+      requirements: {"kettle-dev" => ["~> 3.1", ">= 3.1.50"], "kettle-test" => ["~> 2.0", ">= 2.0.37"]},
       prefix: "KETTLE_DEV",
       path_env: "KETTLE_DEV_DEV",
       root: ["src", "my", "kettle-dev"],
